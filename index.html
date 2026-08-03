@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aura Studios - Elite Photography Collective. Book professional photographers for fashion, wedding, fine art, and commercial sessions.">
+    <title>Aura Studios | Premium Photographer Booking</title>
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Lucide Icons Library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header id="header">
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">AURA<span>.</span></a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#photographers">Photographers</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#packages">Packages</a></li>
+                </ul>
+            </nav>
+            
+            <div class="nav-cta">
+                <button class="btn-my-bookings" id="btn-open-drawer">
+                    <i data-lucide="calendar"></i>
+                    <span>My Bookings</span>
+                    <span class="booking-badge" id="bookings-count-badge">0</span>
+                </button>
+                <button class="btn btn-secondary" style="padding: 10px 24px; font-size: 0.85rem;" onclick="openBookingModal()">Book Now</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="accent-text" style="animation: fadeInUp 1s ease;">Boutique Photography Collective</span>
+                <h1 class="hero-title" style="animation: fadeInUp 1.2s ease;">Capturing <span>Light</span>,<br>Defining Narrative.</h1>
+                <p class="hero-desc" style="animation: fadeInUp 1.4s ease;">An elite team of visual artists crafting dramatic portraits, cinematic wedding stories, and high-fashion editorial portfolios.</p>
+                <div class="hero-ctas" style="animation: fadeInUp 1.6s ease;">
+                    <button class="btn btn-primary" onclick="openBookingModal()">
+                        <span>Book a Session</span>
+                        <i data-lucide="arrow-right" class="btn-icon"></i>
+                    </button>
+                    <a href="#portfolio" class="btn btn-secondary">Explore Gallery</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photographers Section -->
+    <section id="photographers">
+        <div class="container">
+            <span class="accent-text">The Artists</span>
+            <h2 class="section-title">Visual Storytellers</h2>
+            <p class="section-desc">Meet our three resident master photographers. Each brings a distinct artistic philosophy and specialized skillset to the lens.</p>
+            
+            <div class="photographers-grid">
+                <!-- Aria Vance -->
+                <div class="photographer-card">
+                    <div class="photographer-img-wrapper">
+                        <img src="./assets/aria_vance.png" alt="Aria Vance" class="photographer-img">
+                        <div class="photographer-overlay">
+                            <span class="photographer-specialty">Fashion & Editorial</span>
+                            <h3 class="photographer-name">Aria Vance</h3>
+                        </div>
+                    </div>
+                    <div class="photographer-info">
+                        <p class="photographer-bio">Blending bold color palettes with avant-garde styling, Aria shoots cover-worthy fashion narratives and luxury editorial profiles.</p>
+                        <ul class="photographer-features">
+                            <li><i data-lucide="check" style="width:16px; height:16px;"></i> 8+ Years Editorial Experience</li>
+                            <li><i data-lucide="check" style="width:16px; height:16px;"></i> Published in Vogue & Harper's</li>
+                            <li><i data-lucide="check" style="width:16px; height:16px;"></i> High-End Studio Lighting Specialist</li>
+                        </ul>
+                        <button class="btn-card-booking" onclick="openBookingModal('aria')">Book Aria Vance</button>
+                    </div>
+                </div>
+
+                <!-- Marcus Thorne -->
+                <div class="photographer-card">
+                    <div class="photographer-img-wrapper">
+                        <img src="./assets/marcus_thorne.png" alt="Marcus Thorne" class="photographer-img">
+                        <div class="photographer-overlay">
+                            <span class="photographer-specialty">Weddings & Couples</span>
+                            <h3 class="photographer-name">Marcus Thorne</h3>
+                        </div>
+                    </div>
+                    <div class="photographer-info">
+                        <p class="photographer-bio">Capturing raw emotion and cinematic warmth, Marcus specializes in candid, documentary-style wedding and couples photography.</p>
+                        <ul class="photographer-features">
+                            <li><i data-lucide="check" style="width:16px; height:16px;"></i> 200+ Weddings Documented</li>
+                            <li><i data-lucide="check" style="width:16px; height:16px;"></i> Cinematic Warm Tone Editing</li>
+                            <li><i data-lucide="check" style="width:16px; height:16px;"></i> Destination Shoots Worldwide</li>
+                        </ul>
+                        <button class="btn-card-booking" onclick="openBookingModal('marcus')">Book Marcus Thorne</button>
+                    </div>
+                </div>
+
+                <!-- Elena Rostova -->
+                <div class="photographer-card">
+                    <div class="photographer-img-wrapper">
+                        <img src="./assets/elena_rostova.png" alt="Elena Rostova" class="photographer-img">
+                        <div class="photographer-overlay">
+                            <span class="photographer-specialty">Fine Art & Landscape</span>
+                            <h3 class="photographer-name">Elena Rostova</h3>
+                        </div>
+                    </div>
+                    <div class="photographer-info">
+                        <p class="photographer-bio">Known for moody compositions and natural light, Elena creates atmospheric, painterly fine-art portraits and outdoor campaigns.</p>
+                        <ul class="photographer-features">
+                            <li><i data-lucide="check" style="width:16px; height:16px;"></i> Fine Art MFA Graduate</li>
+                            <li><i data-lucide="check" style="width:16px; height:16px;"></i> Medium Format Camera specialist</li>
+                            <li><i data-lucide="check" style="width:16px; height:16px;"></i> Natural & Available Light Master</li>
+                        </ul>
+                        <button class="btn-card-booking" onclick="openBookingModal('elena')">Book Elena Rostova</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" style="background-color: var(--bg-secondary);">
+        <div class="container">
+            <span class="accent-text">Selected Work</span>
+            <h2 class="section-title">The Gallery</h2>
+            
+            <ul class="portfolio-filters">
+                <li><button class="filter-btn active" data-filter="all">All Work</button></li>
+                <li><button class="filter-btn" data-filter="fashion">Fashion</button></li>
+                <li><button class="filter-btn" data-filter="wedding">Wedding</button></li>
+                <li><button class="filter-btn" data-filter="fineart">Fine Art</button></li>
+                <li><button class="filter-btn" data-filter="commercial">Commercial</button></li>
+            </ul>
+            
+            <div class="portfolio-grid">
+                <!-- Item 1 (Fashion) -->
+                <div class="portfolio-item w-lg" data-category="fashion" onclick="openLightbox(this)">
+                    <img src="./assets/portfolio_fashion.png" alt="High Fashion Model in Silk">
+                    <div class="portfolio-item-overlay">
+                        <span class="portfolio-item-cat">Fashion</span>
+                        <h4 class="portfolio-item-title">Crimson Resonance</h4>
+                        <p class="portfolio-item-author">by Aria Vance</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 (Wedding) -->
+                <div class="portfolio-item w-sm" data-category="wedding" onclick="openLightbox(this)">
+                    <img src="./assets/portfolio_wedding.png" alt="Couples Embracing Floral Arch">
+                    <div class="portfolio-item-overlay">
+                        <span class="portfolio-item-cat">Wedding</span>
+                        <h4 class="portfolio-item-title">Sunset Promises</h4>
+                        <p class="portfolio-item-author">by Marcus Thorne</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 (Fine Art) -->
+                <div class="portfolio-item w-sm" data-category="fineart" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1518156677180-95a2893f3e9f?q=80&w=800" alt="Misty Forest Path">
+                    <div class="portfolio-item-overlay">
+                        <span class="portfolio-item-cat">Fine Art</span>
+                        <h4 class="portfolio-item-title">Whispers of the Forest</h4>
+                        <p class="portfolio-item-author">by Elena Rostova</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 (Commercial) -->
+                <div class="portfolio-item w-md" data-category="commercial" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=800" alt="Luxury Perfume Bottle Studio Splashes">
+                    <div class="portfolio-item-overlay">
+                        <span class="portfolio-item-cat">Commercial</span>
+                        <h4 class="portfolio-item-title">Golden Essence</h4>
+                        <p class="portfolio-item-author">by Aria Vance</p>
+                    </div>
+                </div>
+
+                <!-- Item 5 (Fine Art - Reusing Hero Background) -->
+                <div class="portfolio-item w-md" data-category="fineart" onclick="openLightbox(this)">
+                    <img src="./assets/hero_background.png" alt="Moody Portrait of a Model">
+                    <div class="portfolio-item-overlay">
+                        <span class="portfolio-item-cat">Fine Art</span>
+                        <h4 class="portfolio-item-title">Shadow and Gold</h4>
+                        <p class="portfolio-item-author">by Elena Rostova</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages">
+        <div class="container">
+            <span class="accent-text">Pricing</span>
+            <h2 class="section-title">Session Packages</h2>
+            <p class="section-desc">Choose a session package tailored to your exact creative requirements. Custom quotes are available upon request.</p>
+            
+            <div class="packages-grid">
+                <!-- Silver Package -->
+                <div class="package-card">
+                    <h3 class="package-name">Silver</h3>
+                    <div class="package-price">$450 <span>/ shoot</span></div>
+                    <p class="package-desc">Perfect for quick portrait updates, basic product showcases, or minimalist couples sessions.</p>
+                    <ul class="package-features">
+                        <li><i data-lucide="check" style="width:18px; height:18px;"></i> 1 Hour Portrait Session</li>
+                        <li><i data-lucide="check" style="width:18px; height:18px;"></i> 1 Photographer Selection</li>
+                        <li><i data-lucide="check" style="width:18px; height:18px;"></i> 15 High-Resolution Retouched Images</li>
+                        <li><i data-lucide="check" style="width:18px; height:18px;"></i> Personal Digital Gallery</li>
+                        <li><i data-lucide="check" style="width:18px; height:18px;"></i> 48-Hour Delivery Guarantee</li>
+                    </ul>
+                    <button class="btn btn-secondary" onclick="openBookingModal(null, 'silver')">Choose Silver</button>
+                </div>
+
+                <!-- Gold Package (Popular) -->
+                <div class="package-card popular">
+                    <span class="package-badge">Most Popular</span>
+                    <h3 class="package-name">Gold</h3>
+                    <div class="package-price">$850 <span>/ shoot</span></div>
+                    <p class="package-desc">Our flagship session, ideal for premium editorial work, full couple campaigns, and comprehensive corporate shoots.</p>
+                    <ul class="package-features">
+                        <li><i data-lucide="check" style="width:18px; height:18px;"></i> 2.5 Hours Extended Shoot</li>
+                        <li><i data-lucide="check" style="width:18px; height:18px;"></i> Studio or Location of Choice</li>
+                        <li><i data-lucide="check" style="width:18px; height:18px;"></i> 40 High-Resolution Retouched Images</li>
+                        <li><i data-lucide="check" style="width:18px; height:18px;"></i> 4K Web & Print Digital Archive</li>
+                        <li><i data-lucide="check" style="width:18px; height:18px;"></i> 1 Premium Fine Art Physical Print</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="openBookingModal(null, 'gold')">Choose Gold</button>
+                </div>
+
+                <!-- Platinum Package -->
+                <div class="package-card">
+                    <h3 class="package-name">Platinum</h3>
+                    <div class="package-price">$1,500 <span>/ shoot</span></div>
+                    <p class="package-desc">The ultimate creative narrative. Best for grand weddings, luxury brand lookbooks, and high-fashion spreads.</p>
+                    <ul class="package-features">
+                        <li><i data-lucide="check" style="width:18px; height:18px;"></i> Full Day Creative Shoot (Up to 6 hrs)</li>
+                        <li><i data-lucide="check" style="width:18px; height:18px;"></i> Wardrobe & Moodboard Direction</li>
+                        <li><i data-lucide="check" style="width:18px; height:18px;"></i> 100+ Premium Retouched Images</li>
+                        <li><i data-lucide="check" style="width:18px; height:18px;"></i> Full Commercial Usage Rights</li>
+                        <li><i data-lucide="check" style="width:18px; height:18px;"></i> Luxury Bound Hardcover Album</li>
+                    </ul>
+                    <button class="btn btn-secondary" onclick="openBookingModal(null, 'platinum')">Choose Platinum</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col-about">
+                    <a href="#" class="footer-logo">AURA<span>.</span></a>
+                    <p class="footer-desc">An elite, boutique photography collective creating evocative visual experiences. Based in NYC, shooting worldwide.</p>
+                    <div class="footer-socials">
+                        <a href="#" class="footer-social-link"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="footer-social-link"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="footer-social-link"><i data-lucide="twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Navigate</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#photographers">Photographers</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#packages">Packages</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Specialties</h4>
+                    <ul class="footer-links">
+                        <li><a href="#photographers">Fashion Lookbooks</a></li>
+                        <li><a href="#photographers">Wedding Documentaries</a></li>
+                        <li><a href="#photographers">Fine Art Composites</a></li>
+                        <li><a href="#photographers">Commercial Products</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Hours</h4>
+                    <ul class="footer-hours">
+                        <li>Monday - Friday: <span>09:00 - 18:00</span></li>
+                        <li>Saturday: <span>10:00 - 16:00</span></li>
+                        <li>Sunday: <span>Closed / Shoots Only</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Aura Studios. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Booking Modal (Multi-step wizard) -->
+    <div class="modal-overlay" id="booking-modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title" id="booking-modal-title">Book a Session</h3>
+                <button class="modal-close" onclick="closeBookingModal()"><i data-lucide="x"></i></button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Step 1: Artist & Package Selection -->
+                <div class="booking-wizard-step active" data-step="1">
+                    <label>1. Select Your Photographer</label>
+                    <div class="selection-grid" id="photographer-selection-grid">
+                        <div class="selection-card" data-artist="aria" onclick="selectArtist('aria')">
+                            <img src="./assets/aria_vance.png" alt="Aria" class="selection-card-img">
+                            <h4 class="selection-card-name">Aria Vance</h4>
+                            <p class="selection-card-sub">Fashion & Editorial</p>
+                        </div>
+                        <div class="selection-card" data-artist="marcus" onclick="selectArtist('marcus')">
+                            <img src="./assets/marcus_thorne.png" alt="Marcus" class="selection-card-img">
+                            <h4 class="selection-card-name">Marcus Thorne</h4>
+                            <p class="selection-card-sub">Weddings & Couples</p>
+                        </div>
+                        <div class="selection-card" data-artist="elena" onclick="selectArtist('elena')">
+                            <img src="./assets/elena_rostova.png" alt="Elena" class="selection-card-img">
+                            <h4 class="selection-card-name">Elena Rostova</h4>
+                            <p class="selection-card-sub">Fine Art & Nature</p>
+                        </div>
+                    </div>
+
+                    <label>2. Choose Session Package</label>
+                    <div class="selection-grid" id="package-selection-grid">
+                        <div class="selection-card" data-package="silver" onclick="selectPackage('silver', 450)">
+                            <h4 class="selection-card-name">Silver Package</h4>
+                            <p class="selection-card-sub">1 Hour Session</p>
+                            <p class="selection-card-price">$450</p>
+                        </div>
+                        <div class="selection-card" data-package="gold" onclick="selectPackage('gold', 850)">
+                            <h4 class="selection-card-name">Gold Package</h4>
+                            <p class="selection-card-sub">2.5 Hours Session</p>
+                            <p class="selection-card-price">$850</p>
+                        </div>
+                        <div class="selection-card" data-package="platinum" onclick="selectPackage('platinum', 1500)">
+                            <h4 class="selection-card-name">Platinum Package</h4>
+                            <p class="selection-card-sub">Full Day (6 Hrs)</p>
+                            <p class="selection-card-price">$1,500</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Date & Time Custom Picker -->
+                <div class="booking-wizard-step" data-step="2">
+                    <div class="booking-datetime-layout">
+                        <!-- Custom Interactive Calendar -->
+                        <div class="calendar-wrapper">
+                            <div class="calendar-header">
+                                <h4 class="calendar-month-year" id="calendar-month-year">August 2026</h4>
+                                <div style="display:flex; gap:8px;">
+                                    <button class="calendar-nav-btn" onclick="prevMonth()"><i data-lucide="chevron-left" style="width:16px;"></i></button>
+                                    <button class="calendar-nav-btn" onclick="nextMonth()"><i data-lucide="chevron-right" style="width:16px;"></i></button>
+                                </div>
+                            </div>
+                            <div class="calendar-grid" id="calendar-days-grid">
+                                <!-- Generated Dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Available Time Slots -->
+                        <div class="timeslots-wrapper">
+                            <h4 class="timeslots-title">Available Time Slots</h4>
+                            <div class="timeslots-grid" id="timeslots-grid">
+                                <button class="timeslot-btn" data-time="09:00 AM" onclick="selectTimeSlot('09:00 AM')">
+                                    <span>09:00 AM</span>
+                                    <span class="timeslot-period">Morning Light</span>
+                                </button>
+                                <button class="timeslot-btn" data-time="02:00 PM" onclick="selectTimeSlot('02:00 PM')">
+                                    <span>02:00 PM</span>
+                                    <span class="timeslot-period">Afternoon Sun</span>
+                                </button>
+                                <button class="timeslot-btn" data-time="05:30 PM" onclick="selectTimeSlot('05:30 PM')">
+                                    <span>05:30 PM</span>
+                                    <span class="timeslot-period">Golden Hour / Sunset</span>
+                                </button>
+                            </div>
+                            
+                            <!-- Dynamic summary card inside modal -->
+                            <div class="booking-summary-sidebar">
+                                <div class="summary-heading">
+                                    <span>Shoot Summary</span>
+                                    <span class="summary-val total-price" id="summary-price">$0</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label">Artist:</span>
+                                    <span class="summary-val" id="summary-artist">-</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label">Package:</span>
+                                    <span class="summary-val" id="summary-package">-</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label">Date:</span>
+                                    <span class="summary-val" id="summary-date">-</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label">Time Slot:</span>
+                                    <span class="summary-val" id="summary-time">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Contact Form & Shoot brief -->
+                <div class="booking-wizard-step" data-step="3">
+                    <div class="booking-form-grid">
+                        <div class="form-group">
+                            <label for="client-name">Full Name *</label>
+                            <input type="text" id="client-name" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="client-email">Email Address *</label>
+                            <input type="email" id="client-email" class="form-control" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="client-phone">Phone Number *</label>
+                            <input type="tel" id="client-phone" class="form-control" placeholder="(555) 000-0000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="shoot-type">Session Context</label>
+                            <input type="text" id="shoot-type" class="form-control" placeholder="e.g. Couples, Fashion Lookbook, Family Portrait">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="client-notes">Shoot Concept & Details</label>
+                            <textarea id="client-notes" class="form-control" placeholder="Describe your creative vision, wardrobe ideas, location preferences or special requirements..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Success confirmation screen -->
+                <div class="booking-wizard-step" data-step="4">
+                    <div class="success-screen">
+                        <div class="success-icon-wrapper">
+                            <i data-lucide="check" style="width:40px; height:40px;"></i>
+                        </div>
+                        <h3 class="success-title">Booking Request Sent</h3>
+                        <p class="success-desc">Your creative shoot has been locked in. We have sent a confirmation email, and your photographer will contact you directly to discuss the moodboard.</p>
+                        
+                        <div class="success-details">
+                            <div class="success-details-row">
+                                <span class="summary-label">Booking Reference:</span>
+                                <span class="summary-val" id="success-ref" style="font-family: monospace; font-size:1.1rem; color: var(--accent);">-</span>
+                            </div>
+                            <div class="success-details-row">
+                                <span class="summary-label">Photographer:</span>
+                                <span class="summary-val" id="success-artist">-</span>
+                            </div>
+                            <div class="success-details-row">
+                                <span class="summary-label">Package:</span>
+                                <span class="summary-val" id="success-package">-</span>
+                            </div>
+                            <div class="success-details-row">
+                                <span class="summary-label">Scheduled Date:</span>
+                                <span class="summary-val" id="success-date">-</span>
+                            </div>
+                            <div class="success-details-row">
+                                <span class="summary-label">Time Slot:</span>
+                                <span class="summary-val" id="success-time">-</span>
+                            </div>
+                            <div class="success-details-row">
+                                <span class="summary-label">Total Fee:</span>
+                                <span class="summary-val total-price" id="success-price">$0</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" onclick="closeBookingModal()">View Dashboard</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer" id="booking-modal-footer">
+                <div class="wizard-steps-indicator">
+                    <span class="wizard-dot active" data-dot="1"></span>
+                    <span class="wizard-dot" data-dot="2"></span>
+                    <span class="wizard-dot" data-dot="3"></span>
+                </div>
+                <div class="wizard-actions">
+                    <button class="btn btn-secondary" style="padding:12px 28px; font-size:0.85rem;" id="btn-wizard-prev" onclick="prevWizardStep()" disabled>Back</button>
+                    <button class="btn btn-primary" style="padding:12px 28px; font-size:0.85rem;" id="btn-wizard-next" onclick="nextWizardStep()">Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Portfolio Lightbox Overlay -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <img src="" alt="" class="lightbox-img" id="lightbox-img">
+            <div class="lightbox-caption">
+                <h4 id="lightbox-title">Portfolio Title</h4>
+                <p id="lightbox-author">by Photographer</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Bookings Dashboard Drawer -->
+    <div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
+    <div class="bookings-drawer" id="bookings-drawer">
+        <div class="drawer-header">
+            <h3 class="drawer-title">My Bookings</h3>
+            <button class="drawer-close" onclick="closeDrawer()"><i data-lucide="x"></i></button>
+        </div>
+        <div class="drawer-body">
+            <div class="bookings-list" id="bookings-drawer-list">
+                <!-- Rendered dynamically via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Area -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- App Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
